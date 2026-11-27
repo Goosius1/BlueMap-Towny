@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "codes.antti"
-version = "2.4.0"
+version = "2.5.0"
 
 repositories {
     mavenCentral()
@@ -20,6 +20,10 @@ repositories {
     maven {
         setUrl ("https://repo.glaremasters.me/repository/towny/")
     }
+    // Fallback for Towny versions which are not yet published, installed with "mvn install"
+    mavenLocal {
+        content { includeGroup ("com.palmergames.bukkit.towny") }
+    }
     maven {
         setUrl ("https://jitpack.io/")
     }
@@ -30,7 +34,7 @@ repositories {
 
 dependencies {
     compileOnly ("dev.folia:folia-api:1.19.4-R0.1-SNAPSHOT")
-    compileOnly ("com.palmergames.bukkit.towny:towny:0.100.0.0")
+    compileOnly ("com.palmergames.bukkit.towny:towny:0.103.2.17")
     compileOnly ("com.github.BlueMap-Minecraft:BlueMapAPI:v2.4.0")
     compileOnly ("com.github.TownyAdvanced:SiegeWar:2.4.0")
     compileOnly ("us.dynmap:DynmapCoreAPI:3.4")

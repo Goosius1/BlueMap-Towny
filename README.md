@@ -20,7 +20,7 @@ Does not have support for external plugins hooking into placeholders.
 
 ## Installation
 
-Put the plugin jar file inside your plugins folder and have both Towny and BlueMap installed.
+Put the plugin jar file inside your plugins folder and have both Towny (0.103.2.17 or newer) and BlueMap installed.
 The plugin does not come with any default icons. I recommend just using
 [Dynmap's marker icons](https://github.com/webbukkit/dynmap/tree/v3.0/DynmapCore/src/main/resources/markers)
 
@@ -38,9 +38,9 @@ marker-set-name: Towns
 town-label: '%name%'
 # Label for outpost markers, %name% is replaced with the town name, %index% with the outpost number
 outpost-label: '%name% Outpost %index%'
-# Set by /n set mapcolor
+# Fill is set by /n set mapcolor, border by /n set mapbordercolor
 dynamic-nation-colors: true
-# Set by /t set mapcolor
+# Fill is set by /t set mapcolor, border by /t set mapbordercolor
 dynamic-town-colors: true
 # HTML for town popup, placeholders documented in README
 popup: '<span style="font-size: 120%">%name% (%nation%)</span><br><span>Mayor <strong>%mayor%</strong></span><br><span>Residents <strong>%residents%</strong></span><br><span>Bank <strong>%bank%</strong></span>'
@@ -145,5 +145,7 @@ style:
 ## Building
 
 `./gradlew clean build`
+
+If the required Towny version is not yet published, first run `mvn install` in your Towny source to add it to your local Maven repository.
 
 Output in `build/libs/`

@@ -117,14 +117,14 @@ public final class BlueMapTowny extends JavaPlugin {
         String opacity = String.format("%02X", (int) (this.config.getDouble("style.border-opacity") * 255));
 
         if (this.config.getBoolean("dynamic-nation-colors")) {
-            String hex = town.getNationMapColorHexCode();
+            String hex = town.getNationMapBorderColorHexCode();
             if (hex != null && !hex.equals("")) {
                 return new Color("#" + hex + opacity);
             }
         }
 
         if (this.config.getBoolean("dynamic-town-colors")) {
-            String hex = town.getMapColorHexCode();
+            String hex = town.getMapBorderColorHexCode();
             if (hex != null && !hex.equals("")) {
                 return new Color("#" + hex + opacity);
             }
